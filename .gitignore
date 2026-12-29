@@ -1,0 +1,29 @@
+# Binários do Go
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Variáveis de ambiente (nunca versionar!)
+.env
+.env.*
+!.env.example
+
+# Arquivos de IDE e sistema
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Sistema operacional (macOS)
+.DS_Store
+
+# Cobertura de testes
+coverage.out
+coverage.html

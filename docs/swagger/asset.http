@@ -1,0 +1,17 @@
+@baseUrl = http://localhost:8081/api/v1
+
+### Criar um patrimônio
+POST {{baseUrl}}/assets
+Content-Type: application/json
+
+{
+  "name": "Notebook",
+  "category": "TI",
+  "description": "Notebook do time"
+}
+
+### Listar todos
+GET http://localhost:8081/api/v1/assets
+
+### Buscar por ID (troque pelo _id real)
+GET http://localhost:8081/api/v1/assets/c6ead28c-a92d-4d7d-ab92-69e79bb065af
