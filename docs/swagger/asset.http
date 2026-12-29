@@ -10,8 +10,19 @@ Content-Type: application/json
   "description": "Notebook do time"
 }
 
+### Importar patrimônios via CSV
+POST {{baseUrl}}/assets/import
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="file"; filename="assets.csv"
+Content-Type: text/csv
+
+< ./assets.csv
+------FormBoundary--
+
 ### Listar todos
 GET http://localhost:8081/api/v1/assets
 
 ### Buscar por ID (troque pelo _id real)
-GET http://localhost:8081/api/v1/assets/c6ead28c-a92d-4d7d-ab92-69e79bb065af
+GET http://localhost:8081/api/v1/assets/3e6c9532-d8a9-407d-88b0-18b124b8c43d

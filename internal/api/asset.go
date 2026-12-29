@@ -1,10 +1,11 @@
 package api
 
 import (
+	"encoding/csv"
 	"errors"
-	"net/http"
-
 	"github.com/gin-gonic/gin"
+	"io"
+	"net/http"
 
 	"github.com/ViniciusWessner/ativus/internal/domain"
 	"github.com/ViniciusWessner/ativus/internal/rabbitmq"
@@ -70,4 +71,51 @@ func (h *AssetHandler) Create(c *gin.Context) {
 	}
 
 	c.Status(http.StatusAccepted)
+}
+
+func (h *AssetHandler) Import(c *gin.Context) {
+	file, err := c.FormFile("file")
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "arquivo CSV obrigatorio"})
+		return
+	}
+
+	f, err := file.Open()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	defer f.Close()
+
+	reader := csv.NewReader(f)
+
+	if _, err := reader.Read(); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "CSV vazio ou inválido"})
+		return
+	}
+
+	published := 0
+
+	for {
+		record, err := reader.Read()
+
+		if err == io.EOF {
+			break
+		}
+
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+
+		asset := domain.NewAsset(record[0], record[1], record[2])
+
+		if err := h.pub.Pub(c.Request.Context(), rabbitmq.AssetCreatedRoutingKey, asset); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+		published++
+	}
+	c.JSON(http.StatusAccepted, gin.H{"publicados": published})
 }

@@ -20,6 +20,7 @@ func NewRouter(pub *rabbitmq.Publisher, repo *repository.AssetRepo) *Router {
 func (r *Router) assets(g *gin.RouterGroup) {
     h := NewAssetHandler(r.pub, r.repo)
     g.POST("/assets", h.Create)
+    g.POST("assets/import", h.Import)
     g.GET("/assets", h.List)
     g.GET("/assets/:id", h.Get)
 }
