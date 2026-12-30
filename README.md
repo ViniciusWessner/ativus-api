@@ -1,4 +1,9 @@
-# ativus-api
+<p align="left">
+  <img src="https://raw.githubusercontent.com/ViniciusWessner/ativus-api/main/docs/assets/ativus.png" width="120" alt="Ativus">
+</p>
+
+
+# Ativus API
 
 API de gestão de patrimônio empresarial.
 
