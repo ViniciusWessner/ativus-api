@@ -1,14 +1,64 @@
 @baseUrl = http://localhost:8081/api/v1
 
+### Health check
+GET http://localhost:8081/health
+
 ### Criar um patrimônio
 POST {{baseUrl}}/assets
 Content-Type: application/json
 
 {
-  "name": "Notebook",
+  "tagNumber": "PAT-0070",
+  "name": "Notebook Macbook",
   "category": "TI",
   "description": "Notebook do time"
 }
+
+### Criar duplicado (deve dar 409)
+POST {{baseUrl}}/assets
+Content-Type: application/json
+
+{
+  "tagNumber": "PAT-0001",
+  "name": "Notebook Dell Duplicado",
+  "category": "TI",
+  "description": "Não deveria criar"
+}
+
+### Atualizar um patrimônio
+PUT {{baseUrl}}/assets/PAT-0001
+Content-Type: application/json
+
+{
+  "name": "Notebook Dell Atualizado",
+  "category": "TI",
+  "description": "Notebook do time (atualizado)"
+}
+
+### Atualizar inexistente (deve dar 404)
+PUT {{baseUrl}}/assets/PAT-9999
+Content-Type: application/json
+
+{
+  "name": "Inexistente",
+  "category": "TI",
+  "description": "Não existe"
+}
+
+### Deletar um patrimônio (deve dar 200)
+DELETE {{baseUrl}}/assets/PAT-0001
+
+### Deletar de novo (deve dar 404)
+DELETE {{baseUrl}}/assets/PAT-0001
+
+### Buscar por tagNumber
+GET {{baseUrl}}/assets/PAT-0001
+
+### Buscar inexistente (deve dar 404)
+GET {{baseUrl}}/assets/PAT-9999
+
+### Listar todos
+GET {{baseUrl}}/assets
 
 ### Importar patrimônios via CSV
 POST {{baseUrl}}/assets/import
@@ -20,9 +70,3 @@ Content-Type: text/csv
 
 < ./assets.csv
 ------FormBoundary--
-
-### Listar todos
-GET http://localhost:8081/api/v1/assets
-
-### Buscar por ID (troque pelo _id real)
-GET http://localhost:8081/api/v1/assets/3e6c9532-d8a9-407d-88b0-18b124b8c43d

@@ -1,16 +1,16 @@
-name,category,description
-Notebook Dell XPS 13,TI,Notebook do time de desenvolvimento
-MacBook Pro M3,TI,Notebook do designer
-Monitor LG 27,Ti,Monitor 27 polegadas 4K
-Cadeira Herman Miller,Mobiliário,Cadeira ergonômica do escritório
-Mesa de reunião,Mobiliário,Mesa para 8 pessoas
-Carro Fiat Argo,Veículos,Veículo de serviço da equipe de campo
-Moto Honda CG 160,Veículos,Moto para entregas internas
-iPhone 15,TI,Celular corporativo do gerente
-Servidor Dell PowerEdge,Servidores,Servidor de produção principal
-Nobreak APC 1500VA,Equipamentos,Nobreak do rack de rede
-Ar-condicionado Split 12000,Equipamentos,Ar-condicionado da sala de reunião
-Projetor Epson,Equipamentos,Projetor da sala de treinamento
-Impressora HP LaserJet,Equipamentos,Impressora do administrativo
-Geladeira Brastemp,Mobiliário,Geladeira da copa
-Rack de rede 24U,Servidores,Rack do datacenter interno
+tagNumber,name,category,description
+PAT-0001,Notebook Dell XPS 13,TI,Notebook do time de desenvolvimento
+PAT-0002,MacBook Pro M3,TI,Notebook do designer
+PAT-0003,Monitor LG 27,TI,Monitor 27 polegadas 4K
+PAT-0004,Cadeira Herman Miller,Mobiliário,Cadeira ergonômica do escritório
+PAT-0005,Mesa de reunião,Mobiliário,Mesa para 8 pessoas
+PAT-0006,Carro Fiat Argo,Veículos,Veículo de serviço da equipe de campo
+PAT-0007,Moto Honda CG 160,Veículos,Moto para entregas internas
+PAT-0008,iPhone 15,TI,Celular corporativo do gerente
+PAT-0009,Servidor Dell PowerEdge,Servidores,Servidor de produção principal
+PAT-0010,Nobreak APC 1500VA,Equipamentos,Nobreak do rack de rede
+PAT-0011,Ar-condicionado Split 12000,Equipamentos,Ar-condicionado da sala de reunião
+PAT-0012,Projetor Epson,Equipamentos,Projetor da sala de treinamento
+PAT-0013,Impressora HP LaserJet,Equipamentos,Impressora do administrativo
+PAT-0014,Geladeira Brastemp,Mobiliário,Geladeira da copa
+PAT-0015,Rack de rede 24U,Servidores,Rack do datacenter interno

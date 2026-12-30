@@ -20,12 +20,29 @@ func NewAssetRepo(client *mongo.Client, dbName string) *AssetRepo {
 	}
 }
 
-func (r *AssetRepo) Upsert(ctx context.Context, asset domain.Asset) error {
-	filter := bson.M{"_id": asset.ID}
-	update := bson.M{"$set": asset}
+func (r *AssetRepo) Upsert(ctx context.Context, asset domain.Asset) (bool, error) {
+    filter := bson.M{"tagNumber": asset.TagNumber}
 
-	_, err := r.coll.UpdateOne(ctx, filter, update, options.Update().SetUpsert(true))
-	return err
+    update := bson.M{
+        "$set": bson.M{
+            "tagNumber":   asset.TagNumber,
+            "name":        asset.Name,
+            "category":    asset.Category,
+            "description": asset.Description,
+            "updatedAt":   asset.UpdatedAt,
+        },
+        "$setOnInsert": bson.M{
+            "_id":       asset.ID,
+            "createdAt": asset.CreatedAt,
+        },
+    }
+
+    result, err := r.coll.UpdateOne(ctx, filter, update, options.Update().SetUpsert(true))
+    if err != nil {
+        return false, err
+    }
+
+    return result.UpsertedCount > 0, nil
 }
 
 func (r *AssetRepo) FindAll(ctx context.Context) ([]domain.Asset, error) {
@@ -43,10 +60,10 @@ func (r *AssetRepo) FindAll(ctx context.Context) ([]domain.Asset, error) {
 	return assets, nil
 }
 
-func (r *AssetRepo) FindByID(ctx context.Context, id string) (domain.Asset, error)  {
+func (r *AssetRepo) FindByTagNumber(ctx context.Context, tagNumber string) (domain.Asset, error)  {
 	var asset domain.Asset
 
-	err := r.coll.FindOne(ctx, bson.M{"_id": id}).Decode(&asset)
+	err := r.coll.FindOne(ctx, bson.M{"tagNumber": tagNumber}).Decode(&asset)
 	if err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			return domain.Asset{}, domain.ErrNotFound
@@ -54,4 +71,16 @@ func (r *AssetRepo) FindByID(ctx context.Context, id string) (domain.Asset, erro
 		return domain.Asset{}, err
 	}
 	return asset, nil
+}
+
+func (r *AssetRepo) DeleteByTagNumber(ctx context.Context, tagNumber string) error {
+	result, err := r.coll.DeleteOne(ctx, bson.M{"tagNumber": tagNumber})
+	if err != nil {
+		return err
+	}
+
+	if result.DeletedCount == 0 {
+		return domain.ErrNotFound
+	}
+	return nil
 }
